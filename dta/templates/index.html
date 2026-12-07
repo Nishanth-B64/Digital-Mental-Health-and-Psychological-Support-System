@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Digital Mental Health Support{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% if current_user.is_authenticated %}
+        <!-- Show content for logged-in users -->
+        <div class="welcome-section fade-in">
+            <h1 class="welcome-title">Welcome back, {{ current_user.name }}! 🌿</h1>
+            <p class="welcome-subtitle">
+                Continue your mental wellness journey with our supportive tools and resources.
+            </p>
+        </div>
+        
+        <div class="grid grid-3">
+            <div class="feature-card fade-in">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Dashboard</h3>
+                <p class="feature-description">
+                    View your mood tracking, assessment results, and progress over time.
+                </p>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Open Dashboard</a>
+            </div>
+            
+            <div class="feature-card fade-in" style="animation-delay: 0.2s;">
+                <div class="feature-icon">🧠</div>
+                <h3 class="feature-title">Self-Assessment</h3>
+                <p class="feature-description">
+                    Evaluate your mental health with our comprehensive assessment tools.
+                </p>
+                <a href="{{ url_for('self_assessment') }}" class="btn btn-primary">Take Assessment</a>
+            </div>
+            
+            <div class="feature-card fade-in" style="animation-delay: 0.4s;">
+                <div class="feature-icon">😊</div>
+                <h3 class="feature-title">Mood Tracking</h3>
+                <p class="feature-description">
+                    Monitor your daily emotions and identify patterns to better understand your mental state.
+                </p>
+                <a href="{{ url_for('mood_tracker') }}" class="btn btn-primary">Track Mood</a>
+            </div>
+            
+            <div class="feature-card fade-in" style="animation-delay: 0.6s;">
+                <div class="feature-icon">🧘‍♀️</div>
+                <h3 class="feature-title">Stress Relief</h3>
+                <p class="feature-description">
+                    Access breathing exercises and relaxation techniques to manage academic pressure.
+                </p>
+                <a href="{{ url_for('stress_relief') }}" class="btn btn-primary">Start Breathing</a>
+            </div>
+            
+            <div class="feature-card fade-in" style="animation-delay: 0.8s;">
+                <div class="feature-icon">💬</div>
+                <h3 class="feature-title">AI Chatbot</h3>
+                <p class="feature-description">
+                    Get instant support from our AI companion trained to help with student mental health concerns.
+                </p>
+                <a href="{{ url_for('chatbot') }}" class="btn btn-primary">Chat with AI</a>
+            </div>
+            
+            <div class="feature-card fade-in" style="animation-delay: 1s;">
+                <div class="feature-icon">📚</div>
+                <h3 class="feature-title">Resources</h3>
+                <p class="feature-description">
+                    Access stress management guides, mental health tips, and educational materials.
+                </p>
+                <a href="{{ url_for('resources') }}" class="btn btn-primary">View Resources</a>
+            </div>
+        </div>
+    {% else %}
+        <!-- Show content for non-logged-in users -->
+        <div class="welcome-section fade-in">
+            <h1 class="welcome-title">Welcome to MindCare 🌿</h1>
+            <p class="welcome-subtitle">
+                Your digital companion for mental wellness and academic success. 
+                Take control of your mental health with our supportive tools and resources.
+            </p>
+        </div>
+        
+        <div class="quick-actions">
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline">Login</a>
+        </div>
+        
+        <div class="grid grid-3">
+            <div class="feature-card fade-in floating">
+                <div class="feature-icon">🧠</div>
+                <h3 class="feature-title">Self-Assessment</h3>
+                <p class="feature-description">
+                    Evaluate your mental health with our comprehensive assessment tools designed for students.
+                </p>
+                <a href="{{ url_for('login') }}" class="btn btn-primary">Start Assessment</a>
+            </div>
+            
+            <div class="feature-card fade-in floating" style="animation-delay: 0.2s;">
+                <div class="feature-icon">😊</div>
+                <h3 class="feature-title">Mood Tracking</h3>
+                <p class="feature-description">
+                    Monitor your daily emotions and identify patterns to better understand your mental state.
+                </p>
+                <a href="{{ url_for('login') }}" class="btn btn-primary">Track Mood</a>
+            </div>
+            
+            <div class="feature-card fade-in floating" style="animation-delay: 0.4s;">
+                <div class="feature-icon">🧘‍♀️</div>
+                <h3 class="feature-title">Stress Relief</h3>
+                <p class="feature-description">
+                    Access breathing exercises and relaxation techniques to manage academic pressure.
+                </p>
+                <a href="{{ url_for('login') }}" class="btn btn-primary">Start Breathing</a>
+            </div>
+            
+            <div class="feature-card fade-in floating" style="animation-delay: 0.6s;">
+                <div class="feature-icon">💬</div>
+                <h3 class="feature-title">AI Chatbot</h3>
+                <p class="feature-description">
+                    Get instant support from our AI companion trained to help with student mental health concerns.
+                </p>
+                <a href="{{ url_for('login') }}" class="btn btn-primary">Chat with AI</a>
+            </div>
+            
+            <div class="feature-card fade-in floating" style="animation-delay: 0.8s;">
+                <div class="feature-icon">📚</div>
+                <h3 class="feature-title">Resources</h3>
+                <p class="feature-description">
+                    Access stress management guides, mental health tips, and educational materials.
+                </p>
+                <a href="{{ url_for('login') }}" class="btn btn-primary">View Resources</a>
+            </div>
+            
+            <div class="feature-card fade-in floating" style="animation-delay: 1s;">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Dashboard</h3>
+                <p class="feature-description">
+                    Track your progress and visualize your mental health journey over time.
+                </p>
+                <a href="{{ url_for('login') }}" class="btn btn-primary">Open Dashboard</a>
+            </div>
+        </div>
+    {% endif %}
+    
+    <div class="card fade-in" style="margin-top: 3rem;">
+        <h2 style="text-align: center; color: var(--leaf-green); margin-bottom: 1rem;">Why Choose MindCare? 🌿</h2>
+        <div class="grid grid-3">
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 1rem;">🔒</div>
+                <h4>Confidential & Secure</h4>
+                <p style="color: var(--gray);">Your privacy is our priority. All data is encrypted and confidential.</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 1rem;">⏰</div>
+                <h4>24/7 Availability</h4>
+                <p style="color: var(--gray);">Access support whenever you need it, day or night.</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 1rem;">🎯</div>
+                <h4>Student-Focused</h4>
+                <p style="color: var(--gray);">Designed specifically for higher education student challenges.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

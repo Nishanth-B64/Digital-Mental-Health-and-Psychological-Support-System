@@ -1,0 +1,649 @@
+{% extends "base.html" %}
+
+{% block title %}Stress Relief - Digital Mental Health Support{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h1 style="color: var(--leaf-green); text-align: center; margin-bottom: 1rem;">Stress Relief & Relaxation 🧘‍♀️</h1>
+        <p style="text-align: center; color: var(--gray); margin-bottom: 2rem;">
+            Choose a relaxation technique to help manage stress and improve your well-being.
+        </p>
+
+        <!-- Stress Relief Options -->
+        <div class="grid grid-3" id="stress-relief-options">
+            <div class="feature-card" onclick="showBreathingExercise()">
+                <div class="feature-icon">🫁</div>
+                <h3 class="feature-title">Box Breathing</h3>
+                <p class="feature-description">
+                    Guided breathing exercise to calm your mind and reduce stress instantly.
+                </p>
+                <button class="btn btn-primary">Start Exercise</button>
+            </div>
+
+            <div class="feature-card" onclick="showMuscleRelaxation()">
+                <div class="feature-icon">💪</div>
+                <h3 class="feature-title">Muscle Relaxation</h3>
+                <p class="feature-description">
+                    Progressive muscle relaxation technique to release physical tension.
+                </p>
+                <button class="btn btn-primary">Start PMR</button>
+            </div>
+
+            <div class="feature-card" onclick="showMeditation()">
+                <div class="feature-icon">🧘‍♀️</div>
+                <h3 class="feature-title">Mindful Meditation</h3>
+                <p class="feature-description">
+                    Mindfulness practice to improve focus and reduce anxiety.
+                </p>
+                <button class="btn btn-primary">Start Meditation</button>
+            </div>
+
+            <div class="feature-card" onclick="showQuickRelief()">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Quick Relief</h3>
+                <p class="feature-description">
+                    Fast techniques for immediate stress reduction when you need it most.
+                </p>
+                <button class="btn btn-primary">Quick Techniques</button>
+            </div>
+
+            <div class="feature-card" onclick="showStudyBreaks()">
+                <div class="feature-icon">📚</div>
+                <h3 class="feature-title">Study Breaks</h3>
+                <p class="feature-description">
+                    Effective break strategies to maintain productivity and prevent burnout.
+                </p>
+                <button class="btn btn-primary">Break Strategies</button>
+            </div>
+
+            <div class="feature-card" onclick="showVisualization()">
+                <div class="feature-icon">🌈</div>
+                <h3 class="feature-title">Visualization</h3>
+                <p class="feature-description">
+                    Guided imagery techniques for mental escape and relaxation.
+                </p>
+                <button class="btn btn-primary">Start Visualization</button>
+            </div>
+        </div>
+
+        <!-- Back Button (hidden initially) -->
+        <div id="back-button" style="display: none; text-align: center; margin-top: 2rem;">
+            <button onclick="showOptions()" class="btn btn-outline">← Back to All Options</button>
+        </div>
+    </div>
+
+    <!-- Breathing Exercise Section -->
+    <div id="breathing-exercise" style="display: none;">
+        <div class="card">
+            <h2 style="color: var(--leaf-green); text-align: center; margin-bottom: 2rem;">Box Breathing Exercise 🫁</h2>
+            
+            <div class="breathing-container">
+                <h3 style="color: var(--dark-green); margin-bottom: 2rem;">Follow the Breathing Pattern</h3>
+                <p style="color: var(--gray); margin-bottom: 2rem;">
+                    This technique helps calm your nervous system and reduce stress in just a few minutes.
+                </p>
+                
+                <div class="breathing-circle" id="breathing-circle">
+                    <span id="breathing-text">Ready to Start</span>
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <button id="start-breathing" class="btn btn-primary" onclick="startBreathing()">
+                        Start Breathing Exercise
+                    </button>
+                    <button id="stop-breathing" class="btn btn-secondary" onclick="stopBreathing()" style="display: none;">
+                        Stop Exercise
+                    </button>
+                </div>
+                
+                <div style="margin-top: 2rem; background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                    <h4 style="color: var(--dark-green); margin-bottom: 1rem;">How to Do Box Breathing:</h4>
+                    <ol style="color: var(--gray); line-height: 1.8; text-align: left;">
+                        <li><strong>Inhale:</strong> Breathe in slowly for 4 seconds</li>
+                        <li><strong>Hold:</strong> Hold your breath for 4 seconds</li>
+                        <li><strong>Exhale:</strong> Breathe out slowly for 4 seconds</li>
+                        <li><strong>Hold:</strong> Hold your breath for 4 seconds</li>
+                        <li>Repeat for 5-10 minutes or until you feel relaxed</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Muscle Relaxation Section -->
+    <div id="muscle-relaxation" style="display: none;">
+        <div class="card">
+            <h2 style="color: var(--leaf-green); text-align: center; margin-bottom: 2rem;">Progressive Muscle Relaxation 💪</h2>
+            
+            <div style="background: var(--light-bg); padding: 2rem; border-radius: 10px; margin-bottom: 2rem;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1.5rem;">Progressive Muscle Relaxation - Guided Routine</h3>
+                
+                <div id="pmr-controls" style="text-align: center; margin-bottom: 2rem;">
+                    <button id="start-pmr" class="btn btn-primary" onclick="startGuidedPMR()">
+                        Start Guided PMR
+                    </button>
+                    <button id="stop-pmr" class="btn btn-secondary" onclick="stopGuidedPMR()" style="display: none;">
+                        Stop Exercise
+                    </button>
+                </div>
+
+                <div id="pmr-display" style="display: none;">
+                    <!-- PMR Progress Indicator -->
+                    <div style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; text-align: center;">
+                        <h4 id="pmr-current-step" style="color: var(--leaf-green); margin-bottom: 1rem;">Ready to Start</h4>
+                        <div id="pmr-timer" style="font-size: 2rem; font-weight: bold; color: var(--dark-green); margin-bottom: 1rem;">
+                            0:00
+                        </div>
+                        <div id="pmr-instruction" style="color: var(--gray); font-size: 1.1rem; margin-bottom: 1rem;">
+                            Get comfortable and prepare to begin
+                        </div>
+                        <div id="pmr-progress-bar" style="width: 100%; height: 8px; background: var(--light-gray); border-radius: 4px; overflow: hidden;">
+                            <div id="pmr-progress-fill" style="height: 100%; background: var(--leaf-green); width: 0%; transition: width 0.5s ease;"></div>
+                        </div>
+                        <div id="pmr-step-counter" style="margin-top: 0.5rem; color: var(--gray); font-size: 0.9rem;">
+                            Step 0 of 18
+                        </div>
+                    </div>
+
+                    <!-- PMR Steps Overview -->
+                    <div style="background: white; padding: 1.5rem; border-radius: 10px;">
+                        <h4 style="color: var(--dark-green); margin-bottom: 1rem;">PMR Routine Steps:</h4>
+                        <div id="pmr-steps-list" style="color: var(--gray); line-height: 1.8;">
+                            <div class="pmr-step-item" data-step="0">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 1:</span> Sit comfortably and close your eyes
+                            </div>
+                            <div class="pmr-step-item" data-step="1">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 2:</span> Tense your feet and toes for 5 seconds
+                            </div>
+                            <div class="pmr-step-item" data-step="2">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 3:</span> Relax your feet and toes (5 seconds)
+                            </div>
+                            <div class="pmr-step-item" data-step="3">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 4:</span> Tense your calf muscles for 5 seconds
+                            </div>
+                            <div class="pmr-step-item" data-step="4">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 5:</span> Relax your calf muscles (5 seconds)
+                            </div>
+                            <div class="pmr-step-item" data-step="5">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 6:</span> Tense your thighs for 5 seconds
+                            </div>
+                            <div class="pmr-step-item" data-step="6">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 7:</span> Relax your thighs (5 seconds)
+                            </div>
+                            <div class="pmr-step-item" data-step="7">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 8:</span> Tense your abdominal muscles for 5 seconds
+                            </div>
+                            <div class="pmr-step-item" data-step="8">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 9:</span> Relax your abdominal muscles (5 seconds)
+                            </div>
+                            <div class="pmr-step-item" data-step="9">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 10:</span> Tense your chest and shoulders for 5 seconds
+                            </div>
+                            <div class="pmr-step-item" data-step="10">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 11:</span> Relax your chest and shoulders (5 seconds)
+                            </div>
+                            <div class="pmr-step-item" data-step="11">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 12:</span> Tense your arms and hands for 5 seconds
+                            </div>
+                            <div class="pmr-step-item" data-step="12">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 13:</span> Relax your arms and hands (5 seconds)
+                            </div>
+                            <div class="pmr-step-item" data-step="13">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 14:</span> Tense your neck and face for 5 seconds
+                            </div>
+                            <div class="pmr-step-item" data-step="14">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 15:</span> Relax your neck and face (5 seconds)
+                            </div>
+                            <div class="pmr-step-item" data-step="15">
+                                <span style="color: var(--leaf-green); font-weight: bold;">Step 16:</span> Enjoy the relaxed feeling (2 minutes)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                <h4 style="color: var(--dark-green); margin-bottom: 1rem;">Benefits:</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Reduces physical tension and pain</li>
+                    <li>Lowers stress and anxiety levels</li>
+                    <li>Improves sleep quality</li>
+                    <li>Increases body awareness</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meditation Section -->
+    <div id="meditation" style="display: none;">
+        <div class="card">
+            <h2 style="color: var(--leaf-green); text-align: center; margin-bottom: 2rem;">Mindful Meditation 🧘‍♀️</h2>
+            
+            <div style="background: var(--light-bg); padding: 2rem; border-radius: 10px; margin-bottom: 2rem;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1.5rem;">5-Minute Mindfulness</h3>
+                <ol style="color: var(--gray); line-height: 1.8;">
+                    <li>Find a quiet, comfortable place to sit</li>
+                    <li>Close your eyes and take three deep breaths</li>
+                    <li>Focus on your natural breathing pattern</li>
+                    <li>Notice thoughts without judging them</li>
+                    <li>Gently return focus to your breath when distracted</li>
+                    <li>Scan your body for areas of tension</li>
+                    <li>End with three deep, cleansing breaths</li>
+                </ol>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button onclick="startMeditation()" class="btn btn-primary">Start Guided Meditation</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-2">
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                    <h4 style="color: var(--dark-green); margin-bottom: 1rem;">Meditation Tips:</h4>
+                    <ul style="color: var(--gray); line-height: 1.8;">
+                        <li>Start with just 5 minutes daily</li>
+                        <li>Practice at the same time each day</li>
+                        <li>Don't worry about "doing it perfectly"</li>
+                        <li>Use a timer to avoid clock-watching</li>
+                    </ul>
+                </div>
+                
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                    <h4 style="color: var(--dark-green); margin-bottom: 1rem;">Benefits:</h4>
+                    <ul style="color: var(--gray); line-height: 1.8;">
+                        <li>Reduces stress and anxiety</li>
+                        <li>Improves focus and concentration</li>
+                        <li>Enhances emotional regulation</li>
+                        <li>Promotes overall well-being</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Relief Section -->
+    <div id="quick-relief" style="display: none;">
+        <div class="card">
+            <h2 style="color: var(--leaf-green); text-align: center; margin-bottom: 2rem;">Quick Stress Relief Techniques ⚡</h2>
+            
+            <div class="grid grid-3">
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">💧</div>
+                    <h4>Sip Water</h4>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Slowly drink a glass of cold water</p>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">👀</div>
+                    <h4>5-4-3-2-1 Method</h4>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Name 5 things you see, 4 you touch, 3 you hear, 2 you smell, 1 you taste</p>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">✋</div>
+                    <h4>Pressure Points</h4>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Massage the space between thumb and index finger</p>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌬️</div>
+                    <h4>Belly Breathing</h4>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Place hand on belly, breathe deeply into your hand</p>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎧</div>
+                    <h4>Sound Therapy</h4>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Listen to calming nature sounds or white noise</p>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌸</div>
+                    <h4>Aromatherapy</h4>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Smell lavender, peppermint, or citrus scents</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Breaks Section -->
+    <div id="study-breaks" style="display: none;">
+        <div class="card">
+            <h2 style="color: var(--leaf-green); text-align: center; margin-bottom: 2rem;">Study Break Strategies 📚</h2>
+            
+            <div class="grid grid-2">
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Pomodoro Technique</h3>
+                    <ul style="color: var(--gray); line-height: 1.8;">
+                        <li>Study for 25 minutes</li>
+                        <li>Take a 5-minute break</li>
+                        <li>Repeat 4 times</li>
+                        <li>Take a 15-30 minute break</li>
+                    </ul>
+                </div>
+                
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Active Break Ideas</h3>
+                    <ul style="color: var(--gray); line-height: 1.8;">
+                        <li>Stretch or do yoga poses</li>
+                        <li>Walk around your room</li>
+                        <li>Do jumping jacks or push-ups</li>
+                        <li>Dance to your favorite song</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visualization Section -->
+    <div id="visualization" style="display: none;">
+        <div class="card">
+            <h2 style="color: var(--leaf-green); text-align: center; margin-bottom: 2rem;">Guided Visualization 🌈</h2>
+            
+            <div style="background: var(--light-bg); padding: 2rem; border-radius: 10px; margin-bottom: 2rem;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1.5rem;">Peaceful Place Visualization</h3>
+                <ol style="color: var(--gray); line-height: 1.8;">
+                    <li>Close your eyes and imagine a peaceful place</li>
+                    <li>Engage all senses - what do you see, hear, smell?</li>
+                    <li>Focus on the feeling of calm and safety</li>
+                    <li>Use this image during stressful moments</li>
+                    <li>Practice regularly for effectiveness</li>
+                    <li>Combine with deep breathing</li>
+                </ol>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button onclick="startVisualization()" class="btn btn-primary">Start Guided Visualization</button>
+                </div>
+            </div>
+            
+            <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                <h4 style="color: var(--dark-green); margin-bottom: 1rem;">See It Visually - Guided Videos</h4>
+                <div class="grid grid-2">
+                    <div style="text-align: center; padding: 1rem;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">�</div>
+                        <h5>World Tour Visualization</h5>
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: 1rem;">Travel the world in your mind with beautiful scenery</p>
+                        <a href="https://www.youtube.com/watch?v=6KL2QZ91kAM&list=RD6KL2QZ91kAM&start_radio=1" 
+                           target="_blank" 
+                           class="btn btn-primary">
+                            🎥 Watch World Tour
+                        </a>
+                    </div>
+                    <div style="text-align: center; padding: 1rem;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌲</div>
+                        <h5>Forest Path Journey</h5>
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: 1rem;">Walk through peaceful forest paths in nature</p>
+                        <a href="https://www.youtube.com/watch?v=YWdfuexOJ8M" 
+                           target="_blank" 
+                           class="btn btn-primary">
+                            🎥 Watch Forest Path
+                        </a>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem; padding: 1rem; background: white; border-radius: 8px;">
+                    <h5 style="color: var(--leaf-green); margin-bottom: 0.5rem;">🎧 How to Use These Videos:</h5>
+                    <ul style="color: var(--gray); font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">
+                        <li>Find a quiet, comfortable place to sit or lie down</li>
+                        <li>Put on headphones for the best experience</li>
+                        <li>Close your eyes and focus on the narration and sounds</li>
+                        <li>Let your imagination follow the guided journey</li>
+                        <li>Take deep breaths and relax your body</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>{% endblock %}
+
+{% block scripts %}
+<script>
+// Navigation Functions
+function showOptions() {
+    // Hide all feature sections
+    hideAllSections();
+    
+    // Show options grid
+    document.getElementById('stress-relief-options').style.display = 'grid';
+    document.getElementById('back-button').style.display = 'none';
+}
+
+function showBreathingExercise() {
+    hideAllSections();
+    document.getElementById('breathing-exercise').style.display = 'block';
+    document.getElementById('back-button').style.display = 'block';
+}
+
+function showMuscleRelaxation() {
+    hideAllSections();
+    document.getElementById('muscle-relaxation').style.display = 'block';
+    document.getElementById('back-button').style.display = 'block';
+}
+
+function showMeditation() {
+    hideAllSections();
+    document.getElementById('meditation').style.display = 'block';
+    document.getElementById('back-button').style.display = 'block';
+}
+
+function showQuickRelief() {
+    hideAllSections();
+    document.getElementById('quick-relief').style.display = 'block';
+    document.getElementById('back-button').style.display = 'block';
+}
+
+function showStudyBreaks() {
+    hideAllSections();
+    document.getElementById('study-breaks').style.display = 'block';
+    document.getElementById('back-button').style.display = 'block';
+}
+
+function showVisualization() {
+    hideAllSections();
+    document.getElementById('visualization').style.display = 'block';
+    document.getElementById('back-button').style.display = 'block';
+}
+
+function hideAllSections() {
+    document.getElementById('stress-relief-options').style.display = 'none';
+    document.getElementById('breathing-exercise').style.display = 'none';
+    document.getElementById('muscle-relaxation').style.display = 'none';
+    document.getElementById('meditation').style.display = 'none';
+    document.getElementById('quick-relief').style.display = 'none';
+    document.getElementById('study-breaks').style.display = 'none';
+    document.getElementById('visualization').style.display = 'none';
+}
+
+// Breathing Exercise
+let breathingInterval;
+let currentPhase = 0;
+const phases = ['inhale', 'hold', 'exhale', 'hold'];
+const phaseTexts = ['Inhale...', 'Hold...', 'Exhale...', 'Hold...'];
+const phaseClasses = ['inhale', 'hold', 'exhale', 'hold'];
+
+function startBreathing() {
+    const circle = document.getElementById('breathing-circle');
+    const text = document.getElementById('breathing-text');
+    
+    document.getElementById('start-breathing').style.display = 'none';
+    document.getElementById('stop-breathing').style.display = 'inline-block';
+    
+    currentPhase = 0;
+    
+    function nextPhase() {
+        circle.className = 'breathing-circle ' + phaseClasses[currentPhase];
+        text.textContent = phaseTexts[currentPhase];
+        currentPhase = (currentPhase + 1) % 4;
+    }
+    
+    nextPhase(); // Start immediately
+    breathingInterval = setInterval(nextPhase, 4000);
+}
+
+function stopBreathing() {
+    clearInterval(breathingInterval);
+    
+    const circle = document.getElementById('breathing-circle');
+    const text = document.getElementById('breathing-text');
+    
+    circle.className = 'breathing-circle';
+    text.textContent = 'Exercise Complete';
+    
+    document.getElementById('start-breathing').style.display = 'inline-block';
+    document.getElementById('stop-breathing').style.display = 'none';
+    
+    setTimeout(() => {
+        text.textContent = 'Ready to Start';
+    }, 2000);
+}
+
+function startPMR() {
+    alert('Progressive Muscle Relaxation: Find a comfortable position and follow the steps listed. Tense each muscle group for 5 seconds, then relax for 10 seconds. Take your time and focus on the difference between tension and relaxation.');
+}
+
+// Guided PMR with Timer
+let pmrInterval;
+let pmrCurrentStep = 0;
+let pmrCurrentTime = 0;
+let pmrTotalSteps = 16;
+
+const pmrSteps = [
+    { name: "Get Ready", instruction: "Sit comfortably and close your eyes", duration: 3 },
+    { name: "Tense Feet", instruction: "Tense your feet and toes", duration: 5 },
+    { name: "Relax Feet", instruction: "Relax your feet and toes", duration: 5 },
+    { name: "Tense Calves", instruction: "Tense your calf muscles", duration: 5 },
+    { name: "Relax Calves", instruction: "Relax your calf muscles", duration: 5 },
+    { name: "Tense Thighs", instruction: "Tense your thighs", duration: 5 },
+    { name: "Relax Thighs", instruction: "Relax your thighs", duration: 5 },
+    { name: "Tense Abs", instruction: "Tense your abdominal muscles", duration: 5 },
+    { name: "Relax Abs", instruction: "Relax your abdominal muscles", duration: 5 },
+    { name: "Tense Chest", instruction: "Tense your chest and shoulders", duration: 5 },
+    { name: "Relax Chest", instruction: "Relax your chest and shoulders", duration: 5 },
+    { name: "Tense Arms", instruction: "Tense your arms and hands", duration: 5 },
+    { name: "Relax Arms", instruction: "Relax your arms and hands", duration: 5 },
+    { name: "Tense Face", instruction: "Tense your neck and face", duration: 5 },
+    { name: "Relax Face", instruction: "Relax your neck and face", duration: 5 },
+    { name: "Final Relax", instruction: "Enjoy the relaxed feeling", duration: 120 }
+];
+
+function startGuidedPMR() {
+    // Reset variables
+    pmrCurrentStep = 0;
+    pmrCurrentTime = 0;
+    
+    // Update UI
+    document.getElementById('start-pmr').style.display = 'none';
+    document.getElementById('stop-pmr').style.display = 'inline-block';
+    document.getElementById('pmr-display').style.display = 'block';
+    
+    // Start the routine
+    executePMRStep();
+}
+
+function executePMRStep() {
+    if (pmrCurrentStep >= pmrSteps.length) {
+        completePMR();
+        return;
+    }
+    
+    const step = pmrSteps[pmrCurrentStep];
+    
+    // Update display
+    document.getElementById('pmr-current-step').textContent = step.name;
+    document.getElementById('pmr-instruction').textContent = step.instruction;
+    document.getElementById('pmr-step-counter').textContent = `Step ${pmrCurrentStep + 1} of ${pmrSteps.length}`;
+    
+    // Update progress
+    const progress = ((pmrCurrentStep) / pmrSteps.length) * 100;
+    document.getElementById('pmr-progress-fill').style.width = progress + '%';
+    
+    // Highlight current step in list
+    updatePMRStepHighlight();
+    
+    // Reset timer for this step
+    pmrCurrentTime = 0;
+    updatePMRTimer();
+    
+    // Start countdown
+    pmrInterval = setInterval(() => {
+        pmrCurrentTime++;
+        updatePMRTimer();
+        
+        if (pmrCurrentTime >= step.duration) {
+            clearInterval(pmrInterval);
+            pmrCurrentStep++;
+            
+            // Small delay between steps
+            setTimeout(() => {
+                executePMRStep();
+            }, 500);
+        }
+    }, 1000);
+}
+
+function updatePMRTimer() {
+    const step = pmrSteps[pmrCurrentStep];
+    const remaining = step.duration - pmrCurrentTime;
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+    
+    document.getElementById('pmr-timer').textContent = 
+        `${minutes}:${seconds.toString().padStart(2, '0')}`;
+}
+
+function updatePMRStepHighlight() {
+    // Remove all highlights
+    document.querySelectorAll('.pmr-step-item').forEach(item => {
+        item.style.background = 'transparent';
+        item.style.padding = '0';
+        item.style.borderRadius = '0';
+        item.style.fontWeight = 'normal';
+    });
+    
+    // Highlight current step
+    const currentStepElement = document.querySelector(`[data-step="${pmrCurrentStep}"]`);
+    if (currentStepElement) {
+        currentStepElement.style.background = 'var(--leaf-green)';
+        currentStepElement.style.color = 'white';
+        currentStepElement.style.padding = '0.5rem';
+        currentStepElement.style.borderRadius = '5px';
+        currentStepElement.style.marginBottom = '0.5rem';
+    }
+}
+
+function stopGuidedPMR() {
+    clearInterval(pmrInterval);
+    
+    // Reset UI
+    document.getElementById('start-pmr').style.display = 'inline-block';
+    document.getElementById('stop-pmr').style.display = 'none';
+    document.getElementById('pmr-display').style.display = 'none';
+    
+    // Clear highlights
+    document.querySelectorAll('.pmr-step-item').forEach(item => {
+        item.style.background = 'transparent';
+        item.style.color = 'var(--gray)';
+        item.style.padding = '0';
+        item.style.borderRadius = '0';
+    });
+}
+
+function completePMR() {
+    clearInterval(pmrInterval);
+    
+    // Show completion message
+    document.getElementById('pmr-current-step').textContent = 'Complete!';
+    document.getElementById('pmr-instruction').textContent = 'Great job! You should feel relaxed and refreshed.';
+    document.getElementById('pmr-timer').textContent = '0:00';
+    document.getElementById('pmr-progress-fill').style.width = '100%';
+    
+    // Auto-hide after 3 seconds
+    setTimeout(() => {
+        stopGuidedPMR();
+    }, 3000);
+}
+
+function startMeditation() {
+    alert('Mindfulness Meditation: Sit comfortably, close your eyes, and focus on your breath. When thoughts arise, acknowledge them without judgment and gently return your focus to your breathing. Start with 5 minutes and gradually increase the duration.');
+}
+
+function startVisualization() {
+    alert('Guided Visualization: Close your eyes and imagine a peaceful place. Engage all your senses - what do you see, hear, smell, and feel? Spend 5-10 minutes in this mental sanctuary, focusing on the feeling of calm and safety.');
+}
+</script>
+{% endblock %}

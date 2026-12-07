@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Digital Mental Health Support{% endblock %}
+
+{% block content %}
+<!-- Falling Leaves Animation -->
+<div class="falling-leaves">
+    <div class="leaf leaf-maple">🍁</div>
+    <div class="leaf leaf-oak">🍂</div>
+    <div class="leaf leaf-birch">🍃</div>
+    <div class="leaf leaf-maple">🍁</div>
+    <div class="leaf leaf-oak">🍂</div>
+    <div class="leaf leaf-birch">🍃</div>
+    <div class="leaf leaf-maple">🍁</div>
+    <div class="leaf leaf-oak">🍂</div>
+    <div class="leaf leaf-birch">🍃</div>
+    <div class="leaf leaf-maple">🍁</div>
+</div>
+
+<div class="container" style="position: relative; z-index: 2;">
+    <h1 style="color: var(--leaf-green); margin-bottom: 2rem;">Your Mental Health Dashboard 🌿</h1>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ mood_entries|length }}</div>
+            <div class="stat-label">Mood Entries This Week</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ assessment_results|length }}</div>
+            <div class="stat-label">Assessments Completed</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ day_streak }}</div>
+            <div class="stat-label">Day Streak</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ current_status }}</div>
+            <div class="stat-label">Current Status</div>
+        </div>
+    </div>
+
+    <div class="grid grid-2">
+        <div class="progress-chart">
+            <h3 style="color: var(--leaf-green); margin-bottom: 1.5rem;">Recent Mood Tracking</h3>
+            {% if mood_entries %}
+                <div class="mood-timeline">
+                    {% for entry in mood_entries %}
+                    <div class="mood-entry">
+                        <div class="mood-date">{{ entry.date.strftime('%b %d') if entry.date else 'Unknown' }}</div>
+                        <div class="mood-value">{{ entry.mood }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p style="color: var(--gray); text-align: center;">No mood entries yet. Start tracking your mood!</p>
+            {% endif %}
+            <div style="text-align: center; margin-top: 1rem;">
+                <a href="{{ url_for('mood_tracker') }}" class="btn btn-primary">Track Today's Mood</a>
+            </div>
+        </div>
+
+        <div class="progress-chart">
+            <h3 style="color: var(--leaf-green); margin-bottom: 1.5rem;">Latest Assessment Results</h3>
+            {% if assessment_results %}
+                {% for result in assessment_results %}
+                <div style="background: var(--light-bg); padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>Stress Score:</strong> {{ result.stress_score }}/30
+                            <div style="color: var(--gray); font-size: 0.9rem; margin-top: 0.25rem;">
+                                {{ result.date.strftime('%b %d, %Y') if result.date else 'Unknown date' }}
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="color: var(--leaf-green); font-weight: 500;">{{ result.recommendation }}</div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="color: var(--gray); text-align: center;">No assessments completed yet.</p>
+            {% endif %}
+            <div style="text-align: center; margin-top: 1rem;">
+                <a href="{{ url_for('self_assessment') }}" class="btn btn-primary">Take Assessment</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 style="color: var(--leaf-green); margin-bottom: 1.5rem;">Quick Actions</h3>
+        <div class="grid grid-4">
+            <a href="{{ url_for('mood_tracker') }}" class="btn btn-outline" style="text-align: center;">
+                😊 Track Mood
+            </a>
+            <a href="{{ url_for('self_assessment') }}" class="btn btn-outline" style="text-align: center;">
+                🧠 Assessment
+            </a>
+            <a href="{{ url_for('stress_relief') }}" class="btn btn-outline" style="text-align: center;">
+                🧘‍♀️ Breathing
+            </a>
+            <a href="{{ url_for('chatbot') }}" class="btn btn-outline" style="text-align: center;">
+                💬 Chat Support
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 style="color: var(--leaf-green); margin-bottom: 1.5rem;">Mental Health Tips 🌿</h3>
+        <div class="grid grid-2">
+            <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                <h4 style="color: var(--dark-green); margin-bottom: 1rem;">Daily Practice</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Take 5 deep breaths when feeling stressed</li>
+                    <li>Write down 3 things you're grateful for</li>
+                    <li>Take a 10-minute walk between study sessions</li>
+                    <li>Practice mindfulness for 5 minutes daily</li>
+                </ul>
+            </div>
+            <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                <h4 style="color: var(--dark-green); margin-bottom: 1rem;">Study Wellness</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Use the Pomodoro technique (25 min study, 5 min break)</li>
+                    <li>Stay hydrated and eat nutritious meals</li>
+                    <li>Get 7-9 hours of sleep regularly</li>
+                    <li>Connect with friends and family regularly</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Dashboard JavaScript can be added here
+</script>
+{% endblock %}

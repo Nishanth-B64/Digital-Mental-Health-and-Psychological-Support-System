@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+
+{% block title %}Resources - Digital Mental Health Support{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h1 style="color: var(--leaf-green); text-align: center; margin-bottom: 1rem;">Mental Health Resources 📚</h1>
+        <p style="text-align: center; color: var(--gray); margin-bottom: 2rem;">
+            Access comprehensive guides, tips, and tools to support your mental wellness journey.
+        </p>
+
+        <div class="grid grid-2">
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3 class="feature-title">Stress Management Book</h3>
+                <p class="feature-description">
+                    Complete guide to understanding and managing academic stress with practical techniques.
+                </p>
+                <button onclick="showStressBook()" class="btn btn-primary">View Stress Management Book</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3 class="feature-title">Mental Health Tips</h3>
+                <p class="feature-description">
+                    Quick, actionable tips for maintaining mental wellness during your studies.
+                </p>
+                <button onclick="showMentalTips()" class="btn btn-primary">View Mental Health Tips</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🧘‍♀️</div>
+                <h3 class="feature-title">Relaxation Techniques</h3>
+                <p class="feature-description">
+                    Step-by-step guides for various relaxation and mindfulness exercises.
+                </p>
+                <button onclick="showRelaxationTech()" class="btn btn-primary">View Relaxation Techniques</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Study Strategies</h3>
+                <p class="feature-description">
+                    Effective study methods that reduce stress and improve academic performance.
+                </p>
+                <button onclick="showStudyStrategies()" class="btn btn-primary">View Study Strategies</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stress Management Book Modal/Section -->
+    <div id="stress-book" style="display: none;">
+        <div class="card">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="color: var(--leaf-green); margin-bottom: 1rem;">📖 The Stress Management Guide for Students</h2>
+                <p style="color: var(--gray); margin-bottom: 1.5rem;">
+                    Comprehensive guide to understanding and managing academic stress with practical techniques.
+                </p>
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 15px; display: inline-block;">
+                    <h4 style="color: var(--dark-green); margin-bottom: 1rem;">Download Options</h4>
+                    <a href="https://crpf.gov.in/writereaddata/images/pdf/The_Stress_Management.pdf" 
+                       target="_blank" 
+                       class="btn btn-primary" 
+                       style="font-size: 1.1rem; padding: 1rem 2rem;">
+                        📥 Download Full Book (PDF)
+                    </a>
+                    <p style="color: var(--gray); margin-top: 1rem; font-size: 0.9rem;">
+                        Official CRPF Stress Management Guide - Complete PDF Version
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card" style="background: var(--light-bg); margin-bottom: 1.5rem;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Chapter 1: Understanding Academic Stress</h3>
+                <p style="color: var(--gray); line-height: 1.8; margin-bottom: 1rem;">
+                    Academic stress is a common experience among students. It can stem from various sources including exams, 
+                    assignments, social pressures, and future career concerns. Understanding the nature of stress is the 
+                    first step toward managing it effectively.
+                </p>
+                <h4 style="color: var(--dark-green); margin-bottom: 0.5rem;">Common Sources of Stress:</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Heavy academic workload and deadlines</li>
+                    <li>Performance pressure and fear of failure</li>
+                    <li>Financial concerns and part-time work</li>
+                    <li>Social relationships and peer pressure</li>
+                    <li>Future career uncertainty</li>
+                    <li>Balancing academics with personal life</li>
+                </ul>
+            </div>
+
+            <div class="card" style="background: var(--light-bg); margin-bottom: 1.5rem;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Chapter 2: Recognizing Stress Symptoms</h3>
+                <h4 style="color: var(--dark-green); margin-bottom: 0.5rem;">Physical Symptoms:</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Headaches and muscle tension</li>
+                    <li>Fatigue and sleep disturbances</li>
+                    <li>Digestive issues and appetite changes</li>
+                    <li>Rapid heartbeat and breathing</li>
+                </ul>
+                <h4 style="color: var(--dark-green); margin-bottom: 0.5rem; margin-top: 1rem;">Emotional Symptoms:</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Irritability and mood swings</li>
+                    <li>Anxiety and worry</li>
+                    <li>Sadness and hopelessness</li>
+                    <li>Difficulty concentrating</li>
+                </ul>
+            </div>
+
+            <div class="card" style="background: var(--light-bg); margin-bottom: 1.5rem;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Chapter 3: Stress Management Techniques</h3>
+                <h4 style="color: var(--dark-green); margin-bottom: 0.5rem;">Immediate Relief Strategies:</h4>
+                <ol style="color: var(--gray); line-height: 1.8;">
+                    <li><strong>Deep Breathing:</strong> Practice 4-7-8 breathing technique</li>
+                    <li><strong>Progressive Muscle Relaxation:</strong> Tense and relax muscle groups</li>
+                    <li><strong>Mindfulness:</strong> Focus on present moment without judgment</li>
+                    <li><strong>Quick Walk:</strong> 5-10 minute walk to clear your mind</li>
+                </ol>
+                <h4 style="color: var(--dark-green); margin-bottom: 0.5rem; margin-top: 1rem;">Long-term Management:</h4>
+                <ol style="color: var(--gray); line-height: 1.8;">
+                    <li><strong>Regular Exercise:</strong> 30 minutes of physical activity daily</li>
+                    <li><strong>Healthy Sleep Schedule:</strong> 7-9 hours of quality sleep</li>
+                    <li><strong>Balanced Nutrition:</strong> Regular meals with brain-healthy foods</li>
+                    <li><strong>Social Connection:</strong> Maintain supportive relationships</li>
+                    <li><strong>Time Management:</strong> Use planners and prioritize tasks</li>
+                </ol>
+            </div>
+
+            <div class="card" style="background: var(--light-bg); margin-bottom: 1.5rem;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Chapter 4: Building Resilience</h3>
+                <p style="color: var(--gray); line-height: 1.8; margin-bottom: 1rem;">
+                    Resilience is the ability to bounce back from stress and adversity. Building resilience takes time 
+                    and practice, but it's a valuable skill for academic success and life beyond.
+                </p>
+                <h4 style="color: var(--dark-green); margin-bottom: 0.5rem;">Key Resilience-Building Activities:</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Develop a growth mindset</li>
+                    <li>Practice gratitude daily</li>
+                    <li>Set realistic and achievable goals</li>
+                    <li>Learn from failures and setbacks</li>
+                    <li>Cultivate optimism and positive thinking</li>
+                    <li>Build strong support networks</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button onclick="showStressBook()" class="btn btn-primary">View Stress Management Book</button>
+                <a href="https://crpf.gov.in/writereaddata/images/pdf/The_Stress_Management.pdf" 
+                   target="_blank" 
+                   class="btn btn-secondary" 
+                   style="margin-left: 1rem;">
+                    📥 Download Full Book (PDF)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mental Health Tips Section -->
+    <div id="mental-tips" style="display: none;">
+        <div class="card">
+            <h2 style="color: var(--leaf-green); margin-bottom: 1.5rem;">💡 Mental Health Tips for Students</h2>
+            
+            <div class="grid grid-2">
+                <div class="card" style="background: var(--light-bg);">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Daily Wellness</h3>
+                    <ul style="color: var(--gray); line-height: 1.8;">
+                        <li>Start your day with a positive affirmation</li>
+                        <li>Take regular breaks during study sessions</li>
+                        <li>Stay hydrated throughout the day</li>
+                        <li>Practice mindfulness for 5 minutes daily</li>
+                        <li>Get some natural sunlight exposure</li>
+                        <li>Connect with friends or family</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="background: var(--light-bg);">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Study-Life Balance</h3>
+                    <ul style="color: var(--gray); line-height: 1.8;">
+                        <li>Set clear boundaries between study and personal time</li>
+                        <li>Schedule relaxation activities in your planner</li>
+                        <li>Learn to say no to additional commitments</li>
+                        <li>Prioritize sleep over late-night studying</li>
+                        <li>Make time for hobbies and interests</li>
+                        <li>Practice self-compassion</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="background: var(--light-bg);">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Emotional Regulation</h3>
+                    <ul style="color: var(--gray); line-height: 1.8;">
+                        <li>Identify and name your emotions</li>
+                        <li>Practice deep breathing when overwhelmed</li>
+                        <li>Write down your thoughts and feelings</li>
+                        <li>Talk to someone you trust</li>
+                        <li>Engage in activities that bring joy</li>
+                        <li>Seek professional help when needed</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="background: var(--light-bg);">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Social Wellness</h3>
+                    <ul style="color: var(--gray); line-height: 1.8;">
+                        <li>Join student clubs or organizations</li>
+                        <li>Study with friends when possible</li>
+                        <li>Attend campus events and activities</li>
+                        <li>Maintain connections with family</li>
+                        <li>Build a support network</li>
+                        <li>Practice active listening</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button onclick="hideMentalTips()" class="btn btn-secondary">Close Tips</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Relaxation Techniques Section -->
+    <div id="relaxation-tech" style="display: none;">
+        <div class="card">
+            <h2 style="color: var(--leaf-green); margin-bottom: 1.5rem;">🧘‍♀️ Relaxation Techniques</h2>
+            
+            <div class="grid grid-2">
+                <div class="card" style="background: var(--light-bg);">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Breathing Exercises</h3>
+                    <h4 style="color: var(--dark-green); margin-bottom: 0.5rem;">4-7-8 Breathing:</h4>
+                    <ol style="color: var(--gray); line-height: 1.8;">
+                        <li>Inhale through nose for 4 seconds</li>
+                        <li>Hold breath for 7 seconds</li>
+                        <li>Exhale through mouth for 8 seconds</li>
+                        <li>Repeat 3-4 times</li>
+                    </ol>
+                    <h4 style="color: var(--dark-green); margin-bottom: 0.5rem; margin-top: 1rem;">Box Breathing:</h4>
+                    <ol style="color: var(--gray); line-height: 1.8;">
+                        <li>Inhale for 4 seconds</li>
+                        <li>Hold for 4 seconds</li>
+                        <li>Exhale for 4 seconds</li>
+                        <li>Hold for 4 seconds</li>
+                    </ol>
+                </div>
+
+                <div class="card" style="background: var(--light-bg);">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Progressive Muscle Relaxation</h3>
+                    <ol style="color: var(--gray); line-height: 1.8;">
+                        <li>Find a comfortable position</li>
+                        <li>Start with your feet - tense for 5 seconds</li>
+                        <li>Relax and notice the difference</li>
+                        <li>Work up through each muscle group</li>
+                        <li>End with facial muscles</li>
+                        <li>Enjoy the relaxed state for 2 minutes</li>
+                    </ol>
+                </div>
+
+                <div class="card" style="background: var(--light-bg);">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Mindfulness Meditation</h3>
+                    <ol style="color: var(--gray); line-height: 1.8;">
+                        <li>Sit comfortably with straight back</li>
+                        <li>Close your eyes gently</li>
+                        <li>Focus on natural breathing</li>
+                        <li>Notice thoughts without judgment</li>
+                        <li>Return focus to breath when distracted</li>
+                        <li>Practice for 5-20 minutes daily</li>
+                    </ol>
+                </div>
+
+                <div class="card" style="background: var(--light-bg);">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Visualization Techniques</h3>
+                    <ol style="color: var(--gray); line-height: 1.8;">
+                        <li>Close your eyes and imagine a peaceful place</li>
+                        <li>Engage all senses - what do you see, hear, smell?</li>
+                        <li>Focus on the feeling of calm and safety</li>
+                        <li>Use this image during stressful moments</li>
+                        <li>Practice regularly for effectiveness</li>
+                        <li>Combine with deep breathing</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button onclick="hideRelaxationTech()" class="btn btn-secondary">Close Techniques</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Strategies Section -->
+    <div id="study-strategies" style="display: none;">
+        <div class="card">
+            <h2 style="color: var(--leaf-green); margin-bottom: 1.5rem;">🎯 Effective Study Strategies</h2>
+            
+            <div class="grid grid-2">
+                <div class="card" style="background: var(--light-bg);">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Time Management</h3>
+                    <ul style="color: var(--gray); line-height: 1.8;">
+                        <li>Use the Pomodoro Technique (25/5 minutes)</li>
+                        <li>Create a weekly study schedule</li>
+                        <li>Break large tasks into smaller steps</li>
+                        <li>Set specific, achievable goals</li>
+                        <li>Prioritize tasks using importance/urgency matrix</li>
+                        <li>Include buffer time for unexpected tasks</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="background: var(--light-bg);">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Study Environment</h3>
+                    <ul style="color: var(--gray); line-height: 1.8;">
+                        <li>Create a dedicated study space</li>
+                        <li>Minimize distractions (phone, social media)</li>
+                        <li>Ensure good lighting and ventilation</li>
+                        <li>Keep study materials organized</li>
+                        <li>Use background music if it helps focus</li>
+                        <li>Change locations when feeling stuck</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="background: var(--light-bg);">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Learning Techniques</h3>
+                    <ul style="color: var(--gray); line-height: 1.8;">
+                        <li>Use active recall instead of passive reading</li>
+                        <li>Practice spaced repetition</li>
+                        <li>Teach concepts to others</li>
+                        <li>Create mind maps and diagrams</li>
+                        <li>Use the Feynman technique for complex topics</li>
+                        <li>Take effective notes using Cornell method</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="background: var(--light-bg);">
+                    <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Test Preparation</h3>
+                    <ul style="color: var(--gray); line-height: 1.8;">
+                        <li>Start preparing well in advance</li>
+                        <li>Practice with past exams and questions</li>
+                        <li>Form study groups for difficult subjects</li>
+                        <li>Get adequate sleep before exams</li>
+                        <li>Eat a balanced meal on test day</li>
+                        <li>Use relaxation techniques if anxious</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button onclick="hideStudyStrategies()" class="btn btn-secondary">Close Strategies</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showStressBook() {
+    document.getElementById('stress-book').style.display = 'block';
+    document.getElementById('mental-tips').style.display = 'none';
+    document.getElementById('relaxation-tech').style.display = 'none';
+    document.getElementById('study-strategies').style.display = 'none';
+    window.scrollTo(0, document.getElementById('stress-book').offsetTop - 100);
+}
+
+function hideStressBook() {
+    document.getElementById('stress-book').style.display = 'none';
+}
+
+function showMentalTips() {
+    document.getElementById('mental-tips').style.display = 'block';
+    document.getElementById('stress-book').style.display = 'none';
+    document.getElementById('relaxation-tech').style.display = 'none';
+    document.getElementById('study-strategies').style.display = 'none';
+    window.scrollTo(0, document.getElementById('mental-tips').offsetTop - 100);
+}
+
+function hideMentalTips() {
+    document.getElementById('mental-tips').style.display = 'none';
+}
+
+function showRelaxationTech() {
+    document.getElementById('relaxation-tech').style.display = 'block';
+    document.getElementById('stress-book').style.display = 'none';
+    document.getElementById('mental-tips').style.display = 'none';
+    document.getElementById('study-strategies').style.display = 'none';
+    window.scrollTo(0, document.getElementById('relaxation-tech').offsetTop - 100);
+}
+
+function hideRelaxationTech() {
+    document.getElementById('relaxation-tech').style.display = 'none';
+}
+
+function showStudyStrategies() {
+    document.getElementById('study-strategies').style.display = 'block';
+    document.getElementById('stress-book').style.display = 'none';
+    document.getElementById('mental-tips').style.display = 'none';
+    document.getElementById('relaxation-tech').style.display = 'none';
+    window.scrollTo(0, document.getElementById('study-strategies').offsetTop - 100);
+}
+
+function hideStudyStrategies() {
+    document.getElementById('study-strategies').style.display = 'none';
+}
+</script>
+{% endblock %}

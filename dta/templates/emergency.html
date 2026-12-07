@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}Emergency Help - Digital Mental Health Support{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="emergency-card">
+        <h1 class="emergency-title">🚨 Emergency Mental Health Support</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+            If you are experiencing a mental health crisis or need immediate help, these resources are available 24/7.
+        </p>
+        
+        <div style="background: rgba(255,255,255,0.3); padding: 1.5rem; border-radius: 15px; margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1rem;">Remember: You are not alone. Help is available.</h3>
+            <p style="margin-bottom: 1rem;">In case of immediate danger to yourself or others, please call emergency services.</p>
+            <div style="text-align: center;">
+                <button onclick="callEmergency()" class="btn btn-primary" style="background: white; color: #ff6b6b; font-size: 1.2rem; padding: 1rem 2rem;">
+                    🚑 Call Emergency Services (112)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 style="color: var(--leaf-green); text-align: center; margin-bottom: 2rem;">24/7 Crisis Hotlines 📞</h2>
+        
+        <div class="emergency-contacts">
+            <div class="contact-card">
+                <h3 style="margin-bottom: 1rem;">�� National Suicide Prevention Helpline</h3>
+                <p style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.5rem;">9152987821</p>
+                <p style="margin-bottom: 1rem;">Available 24/7 for crisis support</p>
+                <button onclick="callHotline('9152987821')" class="btn btn-primary" style="background: white; color: var(--leaf-green);">Call Now</button>
+            </div>
+
+            <div class="contact-card">
+                <h3 style="margin-bottom: 1rem;">📱 iCall Mental Health Helpline</h3>
+                <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 0.5rem;">+91 9152987821</p>
+                <p style="margin-bottom: 1rem;">Free, confidential psychological counseling</p>
+                <button onclick="callHotline('9152987821')" class="btn btn-primary" style="background: white; color: var(--leaf-green);">Call Now</button>
+            </div>
+
+            <div class="contact-card">
+                <h3 style="margin-bottom: 1rem;">�🇳 Vandrevala Foundation</h3>
+                <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 0.5rem;">1860 266 2345</p>
+                <p style="margin-bottom: 1rem;">24/7 mental health helpline for depression & anxiety</p>
+                <button onclick="callHotline('18602662345')" class="btn btn-primary" style="background: white; color: var(--leaf-green);">Call Now</button>
+            </div>
+
+            <div class="contact-card">
+                <h3 style="margin-bottom: 1rem;">🇮� Parivartan Helpline</h3>
+                <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 0.5rem;">+91 8080802355</p>
+                <p style="margin-bottom: 1rem;">Support for students' mental health and well-being</p>
+                <button onclick="callHotline('8080802355')" class="btn btn-primary" style="background: white; color: var(--leaf-green);">Call Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 style="color: var(--leaf-green); text-align: center; margin-bottom: 2rem;">Warning Signs 🚩</h2>
+        
+        <div class="grid grid-2">
+            <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Immediate Help Needed If:</h3>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Talking about wanting to die or suicide</li>
+                    <li>Looking for ways to harm oneself</li>
+                    <li>Talking about feeling hopeless or trapped</li>
+                    <li>Talking about being a burden to others</li>
+                    <li>Increased substance use</li>
+                    <li>Extreme mood swings</li>
+                    <li>Withdrawing from friends and activities</li>
+                </ul>
+            </div>
+
+            <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Seek Support If You Experience:</h3>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Persistent sadness or depression</li>
+                    <li>Severe anxiety or panic attacks</li>
+                    <li>Sleep disturbances lasting weeks</li>
+                    <li>Changes in appetite or weight</li>
+                    <li>Difficulty functioning in daily life</li>
+                    <li>Loss of interest in activities</li>
+                    <li>Thoughts of self-harm (even if not actively planning)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 style="color: var(--leaf-green); text-align: center; margin-bottom: 2rem;">How to Help a Friend 🤝</h2>
+        
+        <div class="grid grid-2">
+            <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1rem;">What to Do:</h3>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Listen without judgment</li>
+                    <li>Take their concerns seriously</li>
+                    <li>Ask directly about suicidal thoughts</li>
+                    <li>Stay with them if they're in immediate danger</li>
+                    <li>Help them contact professional support</li>
+                    <li>Follow up and check in regularly</li>
+                    <li>Encourage professional help</li>
+                </ul>
+            </div>
+
+            <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1rem;">What NOT to Do:</h3>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Don't dismiss their feelings</li>
+                    <li>Don't promise to keep secrets about safety</li>
+                    <li>Don't debate or argue about suicide</li>
+                    <li>Don't act shocked or panicked</li>
+                    <li>Don't try to handle it alone</li>
+                    <li>Don't leave them alone if in immediate danger</li>
+                    <li>Don't promise to "fix" their problems</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 style="color: var(--leaf-green); text-align: center; margin-bottom: 2rem;">Professional Resources 👨‍⚕️</h2>
+        
+        <div class="grid grid-3">
+            <div style="text-align: center; padding: 1rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏥</div>
+                <h4>Hospital Emergency</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Nearest emergency room for immediate care</p>
+            </div>
+            <div style="text-align: center; padding: 1rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">👨‍⚕️</div>
+                <h4>Psychiatrist</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Medical doctor specializing in mental health</p>
+            </div>
+            <div style="text-align: center; padding: 1rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">💬</div>
+                <h4>Therapist/Counselor</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Licensed mental health professional</p>
+            </div>
+            <div style="text-align: center; padding: 1rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏫</div>
+                <h4>School Counselor</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Free support through your educational institution</p>
+            </div>
+            <div style="text-align: center; padding: 1rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📱</div>
+                <h4>Telehealth Services</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Online therapy and counseling options</p>
+            </div>
+            <div style="text-align: center; padding: 1rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌐</div>
+                <h4>Support Groups</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Peer support for shared experiences</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+        <h3 style="text-align: center; margin-bottom: 1rem;">You Matter 💜</h3>
+        <p style="text-align: center; line-height: 1.8;">
+            Your life has value, and there are people who care about you. 
+            Mental health challenges are treatable, and recovery is possible. 
+            Reaching out for help is a sign of strength, not weakness.
+        </p>
+        <div style="text-align: center; margin-top: 1rem;">
+            <button onclick="scrollToTop()" class="btn btn-primary" style="background: white; color: #667eea;">
+                Back to Top
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function callEmergency() {
+    if (confirm('Call 112 for emergency services?')) {
+        window.location.href = 'tel:112';
+    }
+}
+
+function callHotline(number) {
+    if (confirm(`Call the mental health helpline at ${number}?`)) {
+        window.location.href = `tel:${number}`;
+    }
+}
+
+function textCrisis() {
+    alert('For mental health support via WhatsApp: +91 9152987821 or call iCall helpline for confidential counseling.');
+}
+
+function openInternational() {
+    alert('For more mental health resources in India, visit: https://www.nimhans.ac.in/ or contact your nearest government hospital psychiatry department.');
+}
+
+function showCampusInfo() {
+    alert('Contact your university\'s counseling center or student health services. Most campuses offer:\n• Free or low-cost counseling\n• 24/7 crisis support\n• Support groups\n• Mental health workshops\n\nCheck your university website or call the main campus number for mental health services.');
+}
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Add emergency disclaimer
+window.addEventListener('load', function() {
+    const disclaimer = document.createElement('div');
+    disclaimer.style.cssText = 'position: fixed; bottom: 20px; right: 20px; background: #ff6b6b; color: white; padding: 1rem; border-radius: 10px; max-width: 300px; z-index: 1000; box-shadow: 0 5px 20px rgba(0,0,0,0.2);';
+    disclaimer.innerHTML = `
+        <strong>Emergency Resources Available 24/7</strong><br>
+        <small>If you need immediate help, use the resources on this page.</small>
+        <button onclick="this.parentElement.remove()" style="background: white; color: #ff6b6b; border: none; padding: 0.25rem 0.5rem; border-radius: 5px; margin-left: 0.5rem; cursor: pointer;">×</button>
+    `;
+    document.body.appendChild(disclaimer);
+    
+    // Auto-hide after 10 seconds
+    setTimeout(() => {
+        if (disclaimer.parentElement) {
+            disclaimer.remove();
+        }
+    }, 10000);
+});
+</script>
+{% endblock %}

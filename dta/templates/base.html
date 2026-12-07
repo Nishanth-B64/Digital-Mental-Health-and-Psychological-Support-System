@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Digital Mental Health Support{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="nav-brand">
+                🌿 MindCare
+            </a>
+            <ul class="nav-links">
+                {% if current_user.is_authenticated %}
+                    <li><a href="{{ url_for('self_assessment') }}">Self-Assessment</a></li>
+                    <li><a href="{{ url_for('mood_tracker') }}">Mood Tracker</a></li>
+                    <li><a href="{{ url_for('stress_relief') }}">Stress Relief</a></li>
+                    <li><a href="{{ url_for('chatbot') }}">AI Chatbot</a></li>
+                    <li><a href="{{ url_for('resources') }}">Resources</a></li>
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('logout') }}" class="logout-btn">Logout</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="container">
+                        <div class="alert alert-success fade-in">
+                            {{ message }}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Floating Emergency Button -->
+    {% if current_user.is_authenticated %}
+    <a href="{{ url_for('emergency') }}" class="floating-emergency-btn" title="Emergency Support">
+        🆘
+    </a>
+    
+    <!-- Welcome Message with Motivational Quote -->
+    <div id="welcome-message" class="welcome-toast">
+        <div class="welcome-content">
+            <h3>Welcome back, {{ current_user.name }}! 🌿</h3>
+            <p id="motivational-quote"></p>
+        </div>
+        <button class="close-welcome" onclick="closeWelcome()">×</button>
+    </div>
+    {% endif %}
+
+    <footer style="text-align: center; padding: 2rem; background: var(--white); margin-top: 3rem; color: var(--gray);">
+        <p>&copy; 2026 Digital Mental Health Support System. Taking care of student mental health. &#127907;</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+    
+    <!-- Motivational Quotes Script -->
+    {% if current_user.is_authenticated %}
+    <script>
+    const motivationalQuotes = [
+        "Your mental health is a priority. Your happiness is essential. Your self-care is a necessity.",
+        "You are stronger than you know, braver than you believe, and loved more than you can imagine.",
+        "Every day is a fresh start. Take a deep breath and begin again.",
+        "You don't have to be perfect to be amazing. Just be yourself.",
+        "Your present situation is not your final destination. The best is yet to come.",
+        "You are capable of amazing things. Believe in yourself and keep going.",
+        "Small steps every day lead to big changes over time.",
+        "You've survived 100% of your worst days. You're doing great.",
+        "Be kind to your mind. It works hard for you every single day.",
+        "Progress, not perfection. Every small victory counts."
+    ];
+
+    function showMotivationalQuote() {
+        // Check if this is the first visit in this session (after login)
+        if (sessionStorage.getItem('motivationalQuoteShown') === 'true') {
+            return; // Don't show if already shown in this session
+        }
+        
+        const randomQuote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+        document.getElementById('motivational-quote').textContent = randomQuote;
+        
+        const welcomeMessage = document.getElementById('welcome-message');
+        welcomeMessage.style.display = 'flex';
+        
+        // Mark that the quote has been shown in this session
+        sessionStorage.setItem('motivationalQuoteShown', 'true');
+        
+        // Auto-hide after 8 seconds
+        setTimeout(() => {
+            closeWelcome();
+        }, 8000);
+    }
+
+    function closeWelcome() {
+        const welcomeMessage = document.getElementById('welcome-message');
+        welcomeMessage.style.opacity = '0';
+        setTimeout(() => {
+            welcomeMessage.style.display = 'none';
+            welcomeMessage.style.opacity = '1';
+        }, 300);
+    }
+
+    // Function to reset motivational quote for testing
+    function resetMotivationalQuote() {
+        sessionStorage.removeItem('motivationalQuoteShown');
+        showMotivationalQuote();
+    }
+
+    // Clear session storage if coming from logout
+    {% if request.args.get('clear_session') == 'true' %}
+    sessionStorage.clear();
+    {% endif %}
+
+    // Show quote only when page loads and it's the first time in this session
+    document.addEventListener('DOMContentLoaded', showMotivationalQuote);
+    </script>
+    {% endif %}
+</body>
+</html>

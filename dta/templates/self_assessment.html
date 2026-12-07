@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Self-Assessment - Digital Mental Health Support{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h1 style="color: var(--leaf-green); text-align: center; margin-bottom: 1rem;">Mental Health Self-Assessment 🧠</h1>
+        <p style="text-align: center; color: var(--gray); margin-bottom: 2rem;">
+            This assessment helps you understand your current mental health state. Please answer honestly.
+        </p>
+
+        <form method="POST" action="{{ url_for('submit_assessment') }}">
+            <div class="card" style="background: var(--light-bg); margin-bottom: 1.5rem;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1.5rem;">Stress & Anxiety</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">1. How often have you felt overwhelmed by academic responsibilities in the past week?</label>
+                    <div style="margin-top: 1rem;">
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q1" value="1" required> Never (1 point)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q1" value="2"> Rarely (2 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q1" value="3"> Sometimes (3 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="q1" value="4"> Often (4 points)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">2. How difficult has it been to concentrate on your studies recently?</label>
+                    <div style="margin-top: 1rem;">
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q2" value="1" required> Not difficult at all (1 point)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q2" value="2"> Slightly difficult (2 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q2" value="3"> Moderately difficult (3 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="q2" value="4"> Very difficult (4 points)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">3. How often have you experienced anxiety about exams or grades?</label>
+                    <div style="margin-top: 1rem;">
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q3" value="1" required> Never (1 point)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q3" value="2"> Rarely (2 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q3" value="3"> Sometimes (3 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="q3" value="4"> Often (4 points)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="background: var(--light-bg); margin-bottom: 1.5rem;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1.5rem;">Mood & Emotions</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">4. How would you describe your overall mood lately?</label>
+                    <div style="margin-top: 1rem;">
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q4" value="1" required> Mostly positive (1 point)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q4" value="2"> Mixed (2 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q4" value="3"> Mostly negative (3 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="q4" value="4"> Very negative (4 points)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">5. How often have you felt sad or hopeless in the past two weeks?</label>
+                    <div style="margin-top: 1rem;">
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q5" value="1" required> Never (1 point)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q5" value="2"> Rarely (2 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q5" value="3"> Sometimes (3 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="q5" value="4"> Often (4 points)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="background: var(--light-bg); margin-bottom: 1.5rem;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1.5rem;">Physical & Social Well-being</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">6. How has your sleep quality been recently?</label>
+                    <div style="margin-top: 1rem;">
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q6" value="1" required> Very good (1 point)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q6" value="2"> Good (2 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q6" value="3"> Poor (3 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="q6" value="4"> Very poor (4 points)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">7. How often do you engage in social activities with friends?</label>
+                    <div style="margin-top: 1rem;">
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q7" value="1" required> Daily (1 point)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q7" value="2"> A few times a week (2 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q7" value="3"> Rarely (3 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="q7" value="4"> Never (4 points)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="background: var(--light-bg); margin-bottom: 2rem;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1.5rem;">Coping Mechanisms</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">8. How confident are you in your ability to handle stress?</label>
+                    <div style="margin-top: 1rem;">
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q8" value="1" required> Very confident (1 point)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q8" value="2"> Somewhat confident (2 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; margin-bottom: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="q8" value="3"> Not very confident (3 points)
+                        </label>
+                        <label class="form-control" style="display: block; text-align: left; padding: 0.75rem; cursor: pointer;">
+                            <input type="radio" name="q8" value="4"> Not confident at all (4 points)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button type="submit" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 3rem;">
+                    Submit Assessment
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Prevent form submission if not all questions are answered
+document.querySelector('form').addEventListener('submit', function(e) {
+    const questions = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8'];
+    let allAnswered = true;
+    
+    for (let q of questions) {
+        if (!document.querySelector(`input[name="${q}"]:checked`)) {
+            allAnswered = false;
+            break;
+        }
+    }
+    
+    if (!allAnswered) {
+        e.preventDefault();
+        alert('Please answer all questions before submitting.');
+        return false;
+    }
+});
+</script>
+{% endblock %}

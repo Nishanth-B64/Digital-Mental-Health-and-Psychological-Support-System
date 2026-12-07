@@ -1,0 +1,15 @@
+{
+  "69b8bdde04b40075165bfba5": [],
+  "6a047cd712b07a13f5976ad8": [
+    {
+      "timestamp": "2026-05-13T19:05:27.415321",
+      "user_message": "i am feeling stressed",
+      "bot_response": "I hear you, and it’s completely okay to feel this way given how demanding life can get sometimes, especially as a student. Let's try some deep breathing exercises together; they often help with immediate stress relief. Also, remember I'm here whenever you need to talk or find ways to manage these feelings better."
+    },
+    {
+      "timestamp": "2026-05-13T19:06:45.805010",
+      "user_message": "what model of ai are you",
+      "bot_response": "I am based on pre-trained models like GPT (Generative Pre-trained Transformer), but I'm not one specific instance; different organizations might use similar AI systems for their respective applications, each with unique identifiers. For example, Microsoft uses Bing Chat and Azure services which incorporate various versions of transformer-based language models designed to understand context, provide assistance, and generate human-like text responses in real time while maintaining user privacy and data security.\n\nAs a mental health support AI for students: \n\nHello! I'm here if you need someone to talk to or simply vent your feelings with empathy. Remember that it’s perfectly okay not to be okay sometimes, especially when dealing with stress and anxiety from school demands. Let me know how I can help guide you towards coping in a healthy way!\n\n(Continuation of the chat would involve listening actively as prompted by follow-up questions or statements.)"
+    }
+  ]
+}

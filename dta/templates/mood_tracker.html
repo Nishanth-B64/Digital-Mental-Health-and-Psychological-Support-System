@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Mood Tracker - Digital Mental Health Support{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h1 style="color: var(--leaf-green); text-align: center; margin-bottom: 1rem;">Daily Mood Tracker 😊</h1>
+        <p style="text-align: center; color: var(--gray); margin-bottom: 2rem;">
+            How are you feeling today? Track your mood to monitor your emotional well-being.
+        </p>
+
+        <form method="POST" action="{{ url_for('track_mood') }}">
+            <div class="mood-selector">
+                <div class="mood-btn" onclick="selectMood(this, '😊 Happy')">
+                    <span class="mood-emoji">😊</span>
+                    <span>Happy</span>
+                </div>
+                <div class="mood-btn" onclick="selectMood(this, '😌 Calm')">
+                    <span class="mood-emoji">😌</span>
+                    <span>Calm</span>
+                </div>
+                <div class="mood-btn" onclick="selectMood(this, '😐 Neutral')">
+                    <span class="mood-emoji">😐</span>
+                    <span>Neutral</span>
+                </div>
+                <div class="mood-btn" onclick="selectMood(this, '😔 Sad')">
+                    <span class="mood-emoji">😔</span>
+                    <span>Sad</span>
+                </div>
+                <div class="mood-btn" onclick="selectMood(this, '😰 Anxious')">
+                    <span class="mood-emoji">😰</span>
+                    <span>Anxious</span>
+                </div>
+                <div class="mood-btn" onclick="selectMood(this, '😤 Stressed')">
+                    <span class="mood-emoji">😤</span>
+                    <span>Stressed</span>
+                </div>
+                <div class="mood-btn" onclick="selectMood(this, '😴 Tired')">
+                    <span class="mood-emoji">😴</span>
+                    <span>Tired</span>
+                </div>
+                <div class="mood-btn" onclick="selectMood(this, '🤗 Grateful')">
+                    <span class="mood-emoji">🤗</span>
+                    <span>Grateful</span>
+                </div>
+            </div>
+
+            <input type="hidden" name="mood" id="selected-mood" required>
+
+            <div class="form-group">
+                <label class="form-label" for="notes">Add notes (optional)</label>
+                <textarea class="form-control" id="notes" name="notes" rows="4" 
+                    placeholder="What's on your mind today? Any specific events or thoughts that influenced your mood?"></textarea>
+            </div>
+
+            <div style="text-align: center;">
+                <button type="submit" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 3rem;">
+                    Save Mood Entry
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3 style="color: var(--leaf-green); margin-bottom: 1.5rem;">Mood Tracking Tips 🌿</h3>
+        <div class="grid grid-2">
+            <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                <h4 style="color: var(--dark-green); margin-bottom: 1rem;">Why Track Your Mood?</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Identify patterns in your emotional state</li>
+                    <li>Recognize triggers for stress or anxiety</li>
+                    <li>Track progress in mental health management</li>
+                    <li>Make informed decisions about self-care</li>
+                </ul>
+            </div>
+            <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 10px;">
+                <h4 style="color: var(--dark-green); margin-bottom: 1rem;">Best Practices</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Track your mood at the same time each day</li>
+                    <li>Be honest with yourself about your feelings</li>
+                    <li>Add specific notes about events or triggers</li>
+                    <li>Review your mood patterns weekly</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 style="color: var(--leaf-green); margin-bottom: 1.5rem;">Quick Mood Boosters 🌈</h3>
+        <div class="grid grid-3">
+            <div style="text-align: center; padding: 1rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎵</div>
+                <h4>Listen to Music</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Put on your favorite uplifting songs</p>
+            </div>
+            <div style="text-align: center; padding: 1rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">�‍♀️</div>
+                <h4>Take a Walk</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Fresh air and movement can help</p>
+            </div>
+            <div style="text-align: center; padding: 1rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📱</div>
+                <h4>Call a Friend</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Social connection improves mood</p>
+            </div>
+            <div style="text-align: center; padding: 1rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🧘‍♀️</div>
+                <h4>Deep Breathing</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">5 minutes of mindful breathing</p>
+            </div>
+            <div style="text-align: center; padding: 1rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌟</div>
+                <h4>Gratitude Journal</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Write 3 things you're grateful for</p>
+            </div>
+            <div style="text-align: center; padding: 1rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎨</div>
+                <h4>Creative Activity</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Draw, write, or do something creative</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let selectedMood = '';
+
+function selectMood(element, mood) {
+    // Remove previous selection
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+    
+    // Add selection to clicked element
+    element.classList.add('selected');
+    
+    // Update hidden input
+    document.getElementById('selected-mood').value = mood;
+    selectedMood = mood;
+}
+
+// Form validation
+document.querySelector('form').addEventListener('submit', function(e) {
+    if (!selectedMood) {
+        e.preventDefault();
+        alert('Please select your mood before submitting.');
+        return false;
+    }
+});
+</script>
+{% endblock %}

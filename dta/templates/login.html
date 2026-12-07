@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Digital Mental Health Support{% endblock %}
+
+{% block content %}
+<!-- Falling Leaves Animation -->
+<div class="falling-leaves">
+    <div class="leaf leaf-maple">🍁</div>
+    <div class="leaf leaf-oak">🍂</div>
+    <div class="leaf leaf-birch">🍃</div>
+    <div class="leaf leaf-maple">🍁</div>
+    <div class="leaf leaf-oak">🍂</div>
+    <div class="leaf leaf-birch">🍃</div>
+    <div class="leaf leaf-maple">🍁</div>
+    <div class="leaf leaf-oak">🍂</div>
+    <div class="leaf leaf-birch">🍃</div>
+    <div class="leaf leaf-maple">🍁</div>
+</div>
+
+<div class="container" style="position: relative; z-index: 2;">
+    <div class="card" style="max-width: 500px; margin: 2rem auto; background: rgba(255, 255, 255, 0.95);">
+        <h2 style="text-align: center; color: var(--leaf-green); margin-bottom: 2rem;">Welcome Back 🌿</h2>
+        
+        {% if error %}
+        <div style="background: #f8d7da; color: #721c24; padding: 1rem; border-radius: 5px; margin-bottom: 1rem; text-align: center;">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        <form method="POST">
+            <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input type="email" class="form-control" id="email" name="email" required placeholder="Enter your email">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required placeholder="Enter your password">
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 2rem; color: var(--gray);">
+            Don't have an account? <a href="{{ url_for('register') }}" style="color: var(--leaf-green);">Register here</a>
+        </div>
+        
+        <div style="text-align: center; margin-top: 1rem;">
+            <a href="{{ url_for('emergency') }}" style="color: #ff6b6b; font-weight: 500;">Need Immediate Help?</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
